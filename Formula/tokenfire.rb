@@ -1,23 +1,22 @@
 class Tokenfire < Formula
   desc "AI coding token usage badge generator"
   homepage "https://github.com/keemtj/tokenfire"
+  url "https://github.com/keemtj/tokenfire/archive/refs/tags/v1.2.0.tar.gz"
+  sha256 "d8821651a234408449a3a4fc26d8ef17d6f15c768a41004853c8b541d37a1766"
   license any_of: ["MIT", "Apache-2.0"]
 
-  on_arm do
-    url "https://github.com/keemtj/tokenfire/releases/download/v1.2.0/tokenfire-1.2.0-aarch64-apple-darwin.tar.gz"
-    sha256 "b05c9d45799c4ae70ae361e799c62cdbf80520154c3d6e0ca8dce6dff270a856"
+  bottle do
+    root_url "https://github.com/keemtj/tokenfire/releases/download/v1.2.0"
+    sha256 cellar: :any_skip_relocation, arm64_big_sur: "e3a3ce4496333915752b0963b25b94f89a6d001c7313d121a331f298e9761ad6"
+    sha256 cellar: :any_skip_relocation, big_sur:       "1b75aca6377e166861544ae571f5ae0111bac42f512566946f307743304c906c"
   end
 
-  on_intel do
-    url "https://github.com/keemtj/tokenfire/releases/download/v1.2.0/tokenfire-1.2.0-x86_64-apple-darwin.tar.gz"
-    sha256 "a0eedab225c2b06f7eb733001600601291c7fc3744035f6ee67d835fdf90c3c9"
-  end
-
-  depends_on :macos
+  depends_on "rust" => :build
   depends_on "gh"
+  depends_on :macos
 
   def install
-    bin.install "tokenfire"
+    system "cargo", "install", *std_cargo_args(path: "crates/tokenfire")
   end
 
   def caveats
