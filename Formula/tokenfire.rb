@@ -1,19 +1,20 @@
 class Tokenfire < Formula
   desc "AI coding token usage badge generator"
   homepage "https://github.com/keemtj/tokenfire"
-  url "https://github.com/keemtj/tokenfire/archive/refs/tags/v1.2.0.tar.gz"
-  sha256 "d8821651a234408449a3a4fc26d8ef17d6f15c768a41004853c8b541d37a1766"
+  url "https://github.com/keemtj/tokenfire/archive/refs/tags/v1.3.0.tar.gz"
+  sha256 "37814536ff96bafbc7f8df03620277239ad8508d51cb6629fc76b490635715fe"
   license any_of: ["MIT", "Apache-2.0"]
 
   bottle do
-    root_url "https://github.com/keemtj/tokenfire/releases/download/v1.2.0"
-    sha256 cellar: :any_skip_relocation, arm64_big_sur: "e3a3ce4496333915752b0963b25b94f89a6d001c7313d121a331f298e9761ad6"
-    sha256 cellar: :any_skip_relocation, big_sur:       "1b75aca6377e166861544ae571f5ae0111bac42f512566946f307743304c906c"
+    root_url "https://github.com/keemtj/tokenfire/releases/download/v1.3.0"
+    sha256 cellar: :any_skip_relocation, arm64_big_sur: "3ad3f06478c935f95ac67925b3df026c0458ac5453d4d4164f6e93c9adfc17c4"
+    sha256 cellar: :any_skip_relocation, big_sur:       "741ee53c75088d09046ba56065989f9d561248cd1e5acccfec4e142fa7a288fb"
+    sha256 cellar: :any_skip_relocation, arm64_linux:   "67ad1f5aa88db44031a9c374119eb6d2643d4f2f73cc6b7800746954ac2e2de9"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:  "2eed5d7c014bf040c53e6b3d1caebd7c4f86a76cc3020445d01ad32a96de4940"
   end
 
   depends_on "rust" => :build
   depends_on "gh"
-  depends_on :macos
 
   def install
     system "cargo", "install", *std_cargo_args(path: "crates/tokenfire")

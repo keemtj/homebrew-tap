@@ -1,0 +1,31 @@
+{
+    "version": "1.3.0",
+    "description": "AI coding token usage badge generator",
+    "homepage": "https://github.com/keemtj/tokenfire",
+    "license": "MIT|Apache-2.0",
+    "depends": "gh",
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/keemtj/tokenfire/releases/download/v1.3.0/tokenfire-1.3.0-x86_64-pc-windows-msvc.zip",
+            "hash": "2fa89acc11416648d5da1ab09ce0d1e6f0c58adcdb80d61217361f8dfcf741ec"
+        }
+    },
+    "bin": "tokenfire.exe",
+    "notes": [
+        "Run these commands to create your badges and enable scheduled sync.",
+        "  gh auth login --scopes gist",
+        "  tokenfire sync",
+        "  tokenfire schedule on"
+    ],
+    "checkver": "github",
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/keemtj/tokenfire/releases/download/v$version/tokenfire-$version-x86_64-pc-windows-msvc.zip",
+                "hash": {
+                    "url": "$url.sha256"
+                }
+            }
+        }
+    }
+}
